@@ -103,14 +103,69 @@ In this whitepaper, we describe integration with the 0x Protocol, but other dece
 
 Tokenized versions of traditional managed investment funds have been a popular application for Ethereum smart contracts. Currently, the largest tokenized fund platform is ICONOMI (ICN), which offers a range of index and actively-managed tokenized funds. In addition, Melonport (MLN) conducted a token sale in early 2017 to fund the development of a blockchain-based fund management protocol.
 
-Prior to developing the Basket protocol, CoinAlpha, Inc. developed the [Fund Protocol](https://github.com/CoinAlpha/fund-protocol), an open source protocol for tokenized investment funds. The goal of the Fund Protocol is to utilize blockchain technology to reduce the need for middlemen such as administrators, custodians, accountants and auditors. The resulting efficiency gains can then be passed to investors as lower fees and faster processing.
+Prior to developing the Basket Protocol, CoinAlpha, Inc. developed the [Fund Protocol](https://github.com/CoinAlpha/fund-protocol), an open source protocol for tokenized investment funds. The goal of the Fund Protocol is to utilize blockchain technology to reduce the need for middlemen such as administrators, custodians, accountants and auditors. The resulting efficiency gains can then be passed to investors as lower fees and faster processing.
 
 Despite the efficiency savings from not having an administrator, funds that utilized the Fund Protocol nonetheless bore the costs and risks associated with the traditional investment fund model. To govern the use of client funds and protect client interests from those of the investment manager, funds still needed a legal entity structure, such as a Delaware or Cayman Islands limited partnership. In addition, since funds still controlled client funds, secure custody is still required.
 
 We believe that that tokenized investment funds are the precursor to a new, non-custodial model of asset management.
 
+# 3. Ecosystem
 
+The Basket protocol is a set of smart contracts, implemented initially in Ethereum, that enable an open ecosystem of market participants to trustlessly and independently provide the core functions of traditional asset management:
 
+1. **Selection** and ongoing evaluation of a portfolio of assets (*Arranger*)
+2. **Execution** of the purchase of those assets at fair market prices (*Supplier*)
+3. **Custody** of the portfolio (*Buyer*)
+
+We introduce two roles (**Arranger** and **Supplier**) that jointly facilitate the purchase and sale of Baskets by a **Buyer**. Note that any party can act in any or all of these capacities, subject to the regulatory requirements of their local jurisdiction. 
+
+While parties may have certain advantages, objectives, or limitations that align them to a specific role, a single party can act in more than one capacity (such as an Arranger also acting as a Supplier to facilitate the purchase of Baskets) and may even act in all three capacities (such as in the case of a party that wants to create, construct, and hold a collection of tokens for its own account).
+
+## Arranger
+
+An Arranger fulfills the evaluation, selection, and monitoring functions of a traditional asset manager.  Unlike a traditional asset manager, however, Arrangers do not need to take or manage custody of assets.
+
+An Arranger enables creation of new Baskets by using the BasketFactory smart contract deploying a smart contract that defines the parameters of the Basket, akin to a recipe.  Afterwards, the composition and the weights of the underlying tokens in the Basket are fixed and cannot be later modified.  
+
+Afterwards, the Arranger can engage in marketing the Basket to attract prospective Buyers and quoting prices for the Basket and/or its underlying tokens which it gets from Suppliers.  An Arranger earns fees whenever a new Basket is minted (process described below, in Supplier: Basket “Minter”).
+
+To rebalance the index, Arrangers may deploy new Basket smart contracts with different token compositions or weights. New Baskets are new, independent contracts that do not affect the composition of previously created Baskets.  A rebalancing is the exchange of an old Basket for a new Basket, in which the difference in the market value of the token portfolios is reflected in the price of the new Basket.
+
+Since Basket smart contracts are immutable and permanent, a historical series of Basket smart contracts also provides an auditable track record for Arrangers (See BasketRegistry).
+
+## Supplier
+
+Suppliers are individual traders or firms that provide liquidity for Baskets by competing with one another to supply Baskets to meet market demand.  This is achieved by secondary trading of existing and previously created Baskets, or by the primary function of constructing and minting new Baskets.
+ 
+In order to mint new Baskets, Suppliers accumulate the constituent tokens defined in the Basket smart contract, transfer ownership of those tokens to the Basket smart contract and, in return, receive newly minted Basket tokens.  The Basket tokens are effectively “pass through” tokens, representations of ownership entitlements to the deposited and constituent tokens held within the Basket smart contract.
+
+Minting of Baskets is an ongoing process that happens real-time and in response to market demand.  When Buyers bid for the Baskets in open the market, Suppliers (or existing Buyers) can fill orders either by (1) selling any existing holdings of the Basket, or (2) accumulating constituent tokens, minting a Basket, and selling the newly minted Basket to the Buyer.
+
+## Buyer
+
+A Buyer purchases a Basket, a single instrument that provides access to a diversified portfolio of tokens, which might be utility tokens, security tokens, or collectibles.  Buyers generate the demand for Baskets by placing signed orders that conform to 0x protocol standards. 
+
+Upon discovering a signed order whose overall Basket price is higher than the market value of the token portfolio and associated transaction costs, a rational Supplier may be able to earn an arbitrage profit by minting Basket tokens and filling the order via the 0x exchange protocol.
+
+Arrangers may play a vital role in facilitate Buyer purchases by aggregating Buyer demand for a particular Basket, publishing indicative prices they receive from Suppliers, and/or acting as Suppliers themselve
+
+Once the Buyer takes ownership of the Basket token, neither the Arranger nor Supplier have agency over the Basket token or its underlying tokens.  At any time, Buyers can exchange Baskets for a proportional share of each of the underlying tokens.  These extracted tokens are automatically transferred from the Basket smart contract to the Buyer’s Ethereum address.  
+
+## Design rationale
+
+Separating the three functions (selection, execution, custody) of traditional asset management into roles trustlessly fulfilled by different parties enables specialization, allowing each party to compete based on their relative strengths.
+
+Arrangers compete with one another:
+
+* To create Baskets that Buyers want, based on research, brand, the buyer experience, and the track record they generate via the BasketRegistry;
+
+* To facilitate Basket execution by matching Buyer signed orders with Suppliers who can fill them
+
+Suppliers compete with one another to:
+
+* To minimize spread
+* To minimize execution time
+* To maximize probability that an order is filled
 
 
 
