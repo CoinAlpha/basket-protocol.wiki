@@ -1,9 +1,7 @@
-# Basket Protocol
-Version 1.0
+# Basket Protocol: An open protocol for decentralized, non-custodial asset management
+`version 1.0`
 
-> An open protocol for decentralized, non-custodial asset management
-
-## Abstract
+# Abstract
 
 The Basket protocol establishes a decentralized ecosystem that trustlessly fulfills the primary functions of asset management: selection, execution, and custody. Unlike a traditional investment fund, a Basket is a non-custodial financial instrument collateralized by a portfolio of assets over which the investor has full control and agency.
 
@@ -18,6 +16,72 @@ In these respects, the cryptocurrency market bears many similarities to the earl
 SSC and similar cases gave birth to the **asset management industry**: professionals who evaluate, select, acquire, and manage portfolios of financial assets on behalf of investors.  After the financial crisis of 1772-1773, a Dutch merchant, Adriaan van Ketwich, pooled money from various small investors in 1774 to form the first investment trust, diversifying risk across joint stock companies in the Europe and the American colonies. Pooled investment trusts took root in Great Britain and France, leading to the creation of the modern mutual fund, Massachusetts Investment Trust, in 1924 ([The History of Mutual Funds](https://www.ific.ca/en/articles/who-we-are-history-of-mutual-funds/)).
 
 Today, the asset management industry serves an indispensable function for investors. PriceWaterhouseCoopers projects total client assets under management to grow from $202 trillion in 2015 to $284 trillion by 2020 ([Asset Management 2020: Taking stock](https://www.pwc.com/gx/en/asset-management/asset-management-insights/assets/am-insights-june-2017.pdf)).
+
+## Asset management and custody
+
+Since its birth, asset management has been tightly coupled with the notion of custody, the need to protect client assets and safeguard them from loss and/or theft. According to the U.S. Securities & Exchange Commission (SEC), an adviser has custody of client assets, and therefore must comply with the rule, when it holds, "directly or indirectly, client funds or securities or [has] any authority to obtain possession of them."([Custody of Funds or Securities of Clients by Investment Advisers](https://www.sec.gov/rules/final/ia-2176.htm) This includes situations in which an asset manager has possession of client funds or securities, even briefly, as well as in situations in which they have trading or withdrawal authority over client funds.
+
+Custody over client funds gives rise to a network of intermediaries needed to protect the legal and fiduciary interests of both asset managers and their clients.  These include:
+
+* Limited liability legal vehicles (funds) that issue securities in return for client monies and impose rules and restrictions on how asset managers may use them;
+
+* Administrators who independently calculate net asset value and handle fund inflows and outfunds of client monies;
+
+* Accountants who track the value of the assets held by the fund;
+
+* Auditors who independently opine on the veracity of fund calculations, and;
+
+* Custodians that maintain and safeguard the assets into which client monies are invested.
+
+To protect investors after the Bernie Madoff scandal, the SEC adopted a rule that any SEC-registered investment adviser who have custody of their clients’ funds or securities must utilize a third-party **qualified custodian**. A qualified custodian is defined as a bank or broker-dealer that maintains those funds and securities (i) in a separate account for each client under that client’s name; or (ii) in accounts that contain only your clients’ funds and securities, under your name as agent or trustee for the clients.  
+
+## Problems with custodial asset management
+
+### Custodianship adds cost and risk
+
+The need to maintain intermediaries to ensure secure custody add significant operational costs to managing a fund. With respect to establishing a U.S. hedge fund, average startup costs range from $50,000 to $100,000, and first-year operational costs usually total $75,000 to $150,000. These costs present a significant barrier to entry for new fund managers.
+
+While costs may decrease with scale, fraud and theft risk increase as funds take custody of larger sums of client funds and utilize other custodial intermediaries.  Most infamously, more than half of the $25 billion of losses incurred during the Madoff scandal came from feeder funds which delegated custody of their client capital to the Madoff funds. While investors in the feeder funds relied upon audited financials by well-known auditors like KPMGs, these auditors simply relied upon the fraudulent statements provided by the Madoff funds ([The Madoff Fraud: How Culpable Were the Auditors?](http://content.time.com/time/business/article/0,8599,1867092,00.html).
+
+While SEC rule mandate that any fund over $150 million in assets must be registered and utilize qualified custodians, smaller funds are exempt from registration and may self-custody ([SEC Adopts Dodd-Frank Act Amendments to Investment Advisers Act](https://www.sec.gov/news/press/2011/2011-133.htm). Recently, two separate Ponzi schemes perpetuated in [New York](https://www.reuters.com/article/us-new-york-ponzi-scronic/new-york-area-hedge-fund-manager-charged-with-ponzi-fraud-idUSKBN1CA2A3) and [Massachusetts](https://www.reuters.com/article/us-hedgefunds-massachusetts-fraud/massachusetts-hedge-fund-manager-pleads-guilty-to-fraud-idUSKBN1EY2OC), respectively, bilked investors out of over $37 million.
+
+In the cryptocurrency market, the proliferation of unregistered funds and companies coupled with speculative mania has resulted in alleged Ponzi schemes like BitConnect, whose cryptocurrency plummeted in value more than 80%, [wiping out $1.8 billion in market value](https://techcrunch.com/2018/01/16/bitconnect-which-has-been-accused-of-running-a-ponzi-scheme-shuts-down/).
+
+### Custody requirements stunt growth in crypto asset management
+
+In addition, the qualified custodian requirement for SEC-registered investment advisers poses a strict barrier to entry in new asset classes such as cryptocurrencies, in which secure custody poses an unfamiliar set of requirements for traditional custodians. 
+
+Since cryptocurrencies register ownership solely as a balance in a blockchain-based ledger by a public key (address), anyone who knows the corresponding private key has full control over the token balance and can take all the tokens. Therefore, cryptocurrency custodians need to protect against theft via hacks or frauds, as well as accidental loss.  Maintaining secure custody of cryptocurrencies may require safeguards such as multi-signature wallets, air-gapped cold storage, and even storing separate parts of a private keys in different, physically isolated bank vaults.  
+
+Since many traditional securities custodians do not have the requisite experience to perform this type of custody, few qualified custodians for cryptocurrencies exist, none with a lengthy track record across multiple market cycles. Therefore, many larger, established fund managers with over $150 million in assets cannot meet the qualified custodian requirement and are effectively restricted from entering the cryptocurrency market.
+
+## A new paradigm for asset management
+
+One of the primary appeals of cryptocurrencies is **decentralization**: in return for taking on the responsibility of securely maintaining a wallet, a holder of Bitcoin, Ethereum and other cryptocurrencies gains independence from third party intermediaries like banks that are subject to government regulation, transaction costs, and slow execution.
+
+We believe that a similar decentralized paradigm is possible in asset management.  In return for taking on the responsibility for maintaining custody over a blockchain-based token that holds a portfolio of assets, an investor can benefit from the diversification and professional evaluation benefits of asset management, while retaining full agency over the portfolio. 
+
+We introduce the **Basket**, an Ethereum token collateralized by an immutable portfolio of other Ethereum tokens, which may be either utility or security tokens.
+
+Baskets are purchased for a fixed price, and the quantities of the underlying tokens are set at purchase. After the purchase is complete, no party other than the buyer has discretion or managerial rights over the Basket, and the Basket token itself maintains custody of the underlying token portfolio. The buyer is responsible for maintaining custody of his/her Basket tokens. 
+
+Since they have full agency and control over the portfolio, buyers of Basket tokens can extract a portion of underlying tokens, and either (a) transfer the tokens to themselves outright, or (b) create a segregated token, owned wallet contract that contains the constituent tokens.
+
+Unlike in a traditional investment fund, buyers never relinquishes custody over their monies nor the assets into which they are invested. We believe this new paradigm may obviate the need for intermediaries such as administrators, auditors and custodians, mitigate the risk of fraud, and enable the entry of established asset managers into the cryptocurrency market.
+
+## Layout
+
+Section 2 discusses **related works**, other blockchain-based projects upon which the Basket protocol has been developed.
+
+Section 3 introduces the Basket protocol **ecosystem** along with the roles of its three primary participants: Arrangers, Buyers, and Suppliers.
+
+Section 4 presents the specification for **BasketFactory**, an Ethereum smart contract that creates other Ethereum smart contracts called Baskets.
+
+Section 5 presents the specification for **Basket**, an Ethereum smart contract that holds a portfolio of Ethereum ERC-20 tokens.
+
+Section 6 presents the specification and motivation for **BasketRegister**, an Ethereum smart contract that contains an immutable record of Baskets created using the protocol.
+
+Section 7 discusses the limitations and risks of the Basket protocol, potential mitigants, and future growth areas.
 
 
 
