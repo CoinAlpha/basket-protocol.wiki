@@ -119,6 +119,8 @@ The Basket Protocol is a set of smart contracts, implemented initially in Ethere
 2. **Execution** of the purchase of those assets at fair market prices (*Supplier*)
 3. **Custody** of the portfolio (*Buyer*)
 
+[[images/1_ecosystem.png]]
+
 We introduce two roles (**Arranger** and **Supplier**) that jointly facilitate the purchase and sale of Baskets by a **Buyer**. Note that any party can act in any or all of these capacities, subject to the regulatory requirements of their local jurisdiction. 
 
 While parties may have certain advantages, objectives, or limitations that align them to a specific role, a single party can act in more than one capacity (such as an Arranger also acting as a Supplier to facilitate the purchase of Baskets) and may even act in all three capacities (such as in the case of a party that wants to create, construct, and hold a collection of tokens for its own account).
