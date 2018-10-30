@@ -1,9 +1,9 @@
-# Basket Protocol: Decentralized, non-custodial asset management
+# Basket Protocol: decentralized, non-custodial asset management
 `version 1.0` (March 2018)
 
 # Abstract
 
-The Basket protocol establishes a decentralized ecosystem that trustlessly fulfills the primary functions of asset management: selection, execution, and custody. Unlike a traditional investment fund, a Basket is a non-custodial financial instrument collateralized by a portfolio of assets over which the investor has full control and agency.
+The Basket Protocol establishes a decentralized ecosystem that trustlessly fulfills the primary functions of asset management: selection, execution, and custody. Unlike a traditional investment fund, a Basket token is a non-custodial financial instrument collateralized by a portfolio of assets over which the investor has full control and agency.
 
 # 1. Background
 
@@ -13,13 +13,13 @@ The 2018 cryptocurrency market is rife with frauds, pump-and-dump schemes, high 
 
 In these respects, the cryptocurrency market bears many similarities to the early equities market. One of the first joint-stock companies was the South Seas Company (SSC), formed in 1711 with exclusive right to trade with South America.  Driven by a speculative frenzy based on extravagant claims, SSC’s stock price rose quickly. When these claims proved unfounded, SSC's stock price subsequently collapsed.
 
-SSC and similar cases gave birth to the **asset management industry**: professionals who evaluate, select, acquire, and manage portfolios of financial assets on behalf of investors.  After the financial crisis of 1772-1773, a Dutch merchant, Adriaan van Ketwich, pooled money from various small investors in 1774 to form the first investment trust, diversifying risk across joint stock companies in the Europe and the American colonies. Pooled investment trusts took root in Great Britain and France, leading to the creation of the modern mutual fund, Massachusetts Investment Trust, in 1924 ([The History of Mutual Funds](https://www.ific.ca/en/articles/who-we-are-history-of-mutual-funds/)).
+SSC and similar cases gave birth to the **asset management industry**: professionals who evaluate, select, acquire, and manage portfolios of financial assets on behalf of investors.  After the financial crisis of 1772-1773, a Dutch merchant, Adriaan van Ketwich, pooled money from various small investors in 1774 to form the first investment trust, diversifying risk across joint stock companies in the Europe and the American colonies. Pooled investment trusts took root in Great Britain and France, leading to the creation of the modern mutual fund, Massachusetts Investment Trust, in 1924 (source: [The History of Mutual Funds](https://www.ific.ca/en/articles/who-we-are-history-of-mutual-funds/)).
 
-Today, the asset management industry serves an indispensable function for investors. PriceWaterhouseCoopers projects total client assets under management to grow from $202 trillion in 2015 to $284 trillion by 2020 ([Asset Management 2020: Taking stock](https://www.pwc.com/gx/en/asset-management/asset-management-insights/assets/am-insights-june-2017.pdf)).
+Today, the asset management industry serves an indispensable function for investors. PriceWaterhouseCoopers projects total client assets under management to grow from $202 trillion in 2015 to $284 trillion by 2020 (source: [Asset Management 2020: Taking stock](https://www.pwc.com/gx/en/asset-management/asset-management-insights/assets/am-insights-june-2017.pdf)).
 
 ## Asset management and custody
 
-Since its birth, asset management has been tightly coupled with the notion of custody, the need to protect client assets and safeguard them from loss and/or theft. According to the U.S. Securities & Exchange Commission (SEC), an adviser has custody of client assets, and therefore must comply with the rule, when it holds, "directly or indirectly, client funds or securities or [has] any authority to obtain possession of them."([Custody of Funds or Securities of Clients by Investment Advisers](https://www.sec.gov/rules/final/ia-2176.htm) This includes situations in which an asset manager has possession of client funds or securities, even briefly, as well as in situations in which they have trading or withdrawal authority over client funds.
+Since its birth, asset management has been tightly coupled with the notion of custody, the need to protect client assets and safeguard them from loss and/or theft. According to the U.S. Securities & Exchange Commission (SEC), an adviser has custody of client assets, and therefore must comply with the rule, when it holds, "directly or indirectly, client funds or securities or [has] any authority to obtain possession of them"(source: [Custody of Funds or Securities of Clients by Investment Advisers](https://www.sec.gov/rules/final/ia-2176.htm)). This includes situations in which an asset manager has possession of client funds or securities, even briefly, as well as in situations in which they have trading or withdrawal authority over client funds.
 
 Custody over client funds gives rise to a network of intermediaries needed to protect the legal and fiduciary interests of both asset managers and their clients.  These include:
 
@@ -41,9 +41,9 @@ To protect investors after the Bernie Madoff scandal, the SEC adopted a rule tha
 
 The need to maintain intermediaries to ensure secure custody add significant operational costs to managing a fund. With respect to establishing a U.S. hedge fund, average startup costs range from $50,000 to $100,000, and first-year operational costs usually total $75,000 to $150,000. These costs present a significant barrier to entry for new fund managers.
 
-While costs may decrease with scale, fraud and theft risk increase as funds take custody of larger sums of client funds and utilize other custodial intermediaries.  Most infamously, more than half of the $25 billion of losses incurred during the Madoff scandal came from feeder funds which delegated custody of their client capital to the Madoff funds. While investors in the feeder funds relied upon audited financials by well-known auditors like KPMGs, these auditors simply relied upon the fraudulent statements provided by the Madoff funds ([The Madoff Fraud: How Culpable Were the Auditors?](http://content.time.com/time/business/article/0,8599,1867092,00.html).
+While costs may decrease with scale, fraud and theft risk increase as funds take custody of larger sums of client funds and utilize other custodial intermediaries.  Most infamously, more than half of the $25 billion of losses incurred during the Madoff scandal came from feeder funds which delegated custody of their client capital to the Madoff funds. While investors in the feeder funds relied upon audited financials by well-known auditors like KPMGs, these auditors simply relied upon the fraudulent statements provided by the Madoff funds (source: [The Madoff Fraud: How Culpable Were the Auditors?](http://content.time.com/time/business/article/0,8599,1867092,00.html).
 
-While SEC rule mandate that any fund over $150 million in assets must be registered and utilize qualified custodians, smaller funds are exempt from registration and may self-custody ([SEC Adopts Dodd-Frank Act Amendments to Investment Advisers Act](https://www.sec.gov/news/press/2011/2011-133.htm). Recently, two separate Ponzi schemes perpetuated in [New York](https://www.reuters.com/article/us-new-york-ponzi-scronic/new-york-area-hedge-fund-manager-charged-with-ponzi-fraud-idUSKBN1CA2A3) and [Massachusetts](https://www.reuters.com/article/us-hedgefunds-massachusetts-fraud/massachusetts-hedge-fund-manager-pleads-guilty-to-fraud-idUSKBN1EY2OC), respectively, bilked investors out of over $37 million.
+While SEC rule mandate that any fund over $150 million in assets must be registered and utilize qualified custodians, smaller funds are exempt from registration and may self-custody (source: [SEC Adopts Dodd-Frank Act Amendments to Investment Advisers Act](https://www.sec.gov/news/press/2011/2011-133.htm). Recently, two separate Ponzi schemes perpetuated in [New York](https://www.reuters.com/article/us-new-york-ponzi-scronic/new-york-area-hedge-fund-manager-charged-with-ponzi-fraud-idUSKBN1CA2A3) and [Massachusetts](https://www.reuters.com/article/us-hedgefunds-massachusetts-fraud/massachusetts-hedge-fund-manager-pleads-guilty-to-fraud-idUSKBN1EY2OC), respectively, bilked investors out of over $37 million.
 
 In the cryptocurrency market, the proliferation of unregistered funds and companies coupled with speculative mania has resulted in alleged Ponzi schemes like BitConnect, whose cryptocurrency plummeted in value more than 80%, [wiping out $1.8 billion in market value](https://techcrunch.com/2018/01/16/bitconnect-which-has-been-accused-of-running-a-ponzi-scheme-shuts-down/).
 
@@ -61,7 +61,7 @@ One of the primary appeals of cryptocurrencies is **decentralization**: in retur
 
 We believe that a similar decentralized paradigm is possible in asset management.  In return for taking on the responsibility for maintaining custody over a blockchain-based token that holds a portfolio of assets, an investor can benefit from the diversification and professional evaluation benefits of asset management, while retaining full agency over the portfolio. 
 
-We introduce the **Basket**, an Ethereum token collateralized by an immutable portfolio of other Ethereum tokens, which may be either utility or security tokens.
+We introduce the notion of the **Basket**, an Ethereum token collateralized by an immutable portfolio of other Ethereum tokens, which may be either utility or security tokens.
 
 Baskets are purchased for a fixed price, and the quantities of the underlying tokens are set at purchase. After the purchase is complete, no party other than the buyer has discretion or managerial rights over the Basket, and the Basket token itself maintains custody of the underlying token portfolio. The buyer is responsible for maintaining custody of his/her Basket tokens. 
 
@@ -106,8 +106,6 @@ Tokenized versions of traditional managed investment funds have been a popular a
 Prior to developing the Basket Protocol, CoinAlpha, Inc. developed the [Fund Protocol](https://github.com/CoinAlpha/fund-protocol), an open source protocol for tokenized investment funds. The goal of the Fund Protocol is to utilize blockchain technology to reduce the need for middlemen such as administrators, custodians, accountants and auditors. The resulting efficiency gains can then be passed to investors as lower fees and faster processing.
 
 Despite the efficiency savings from not having an administrator, funds that utilized the Fund Protocol nonetheless bore the costs and risks associated with the traditional investment fund model. To govern the use of client funds and protect client interests from those of the investment manager, funds still needed a legal entity structure, such as a Delaware or Cayman Islands limited partnership. In addition, since funds still controlled client funds, secure custody is still required.
-
-We believe that that tokenized investment funds are the precursor to a new, non-custodial model of asset management.
 
 # 3. Ecosystem
 
