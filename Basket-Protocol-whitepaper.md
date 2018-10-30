@@ -111,7 +111,9 @@ We believe that that tokenized investment funds are the precursor to a new, non-
 
 # 3. Ecosystem
 
-The Basket protocol is a set of smart contracts, implemented initially in Ethereum, that enable an open ecosystem of market participants to trustlessly and independently provide the core functions of traditional asset management:
+The Basket Protocol is a set of smart contracts, implemented initially in Ethereum, that enable an open ecosystem of market participants to trustlessly and independently provide the core functions of traditional asset management:
+
+#### Figure 1: Participants in the Basket Protocol ecosystem
 
 1. **Selection** and ongoing evaluation of a portfolio of assets (*Arranger*)
 2. **Execution** of the purchase of those assets at fair market prices (*Supplier*)
@@ -157,7 +159,7 @@ Separating the three functions (selection, execution, custody) of traditional as
 
 Arrangers compete with one another:
 
-* To create Baskets that Buyers want, based on research, brand, the buyer experience, and the track record they generate via the BasketRegistry;
+* To create Baskets that Buyers want, based on research, brand, the buyer experience, and the track record they generate via the BasketRegister;
 
 * To facilitate Basket execution by matching Buyer signed orders with Suppliers who can fill them
 
@@ -166,6 +168,96 @@ Suppliers compete with one another to:
 * To minimize spread
 * To minimize execution time
 * To maximize probability that an order is filled
+
+# 4. BasketFactory
+
+The BasketFactory smart contract is an open-source smart contract maintained by CoinAlpha, Inc. (the Sponsor). Its primary functions are to (a) create Basket smart contracts in exchange for the staking of BasketCoins, and (b) log a record of created Baskets to BasketRegister.
+
+#### Figure 2: Arranger creates a Basket
+
+> In this and all other diagrams in this whitepaper, boxes are Ethereum smart contracts, while rounded boxes are Ethereum accounts. Solid arrows are Ethereum transactions, while dotted arrows are informational linkages. Arrows are directed from the caller to the callee.  White, outlined rectangles in the middle of arrows represent transfers of Ethereum ERC-20 tokens. Diamonds are signed orders that may be submitted to the 0x decentralized exchange smart contract.
+
+1. Arranger calls the `createBasket` function on the BasketFactory smart contract. Function parameters includes the token compositions, token weights, and the Arranger fee.
+
+2. The `createBasket` function automatically creates a new smart contract called a Basket with the parameters specified in the contract call. The Basket is an Ethereum smart contract that complies with the ERC-20 token standard. 
+
+3. The BasketFactory contract logs the created Basket under the Arranger’s address in the BasketRegister contract.
+
+# 5. Basket
+
+Immediately after creation via BasketFactory, a Basket smart contract is an empty receptacle that specifies what the addresses and compositions of the constituent tokens that it can hold.
+
+## Order
+
+Using the 0x decentralized exchange protocol, the Buyer creates a signed order for some quantity of Basket tokens, specifying the amount, price in ETH, and order expiration time. No capital changes hands at this juncture, but this allows a Supplier to submit the signed order along with tokens that meet the order terms to the 0x decentralized exchange smart contract to trustlessly execute the trade.
+
+#### Figure 3: Buyer places an order for a Basket token
+
+Using the 0x protocol, Buyers may submit either a point-to-point or a broadcast order for the Basket token. Assuming that the Buyer had identified a Supplier who will fill the order, they will publish a point-to-point order.
+
+#### Table 1: Message format for a point-to-point Basket token order
+
+Name | Data Type | Description
+---- | --------- | -----------
+`version` | `address` | Address of the current 0x exchange contract
+`maker` | `address` | Address of the Buyer creating the order
+`taker` | `address` | Address of the Supplier who will fill the order
+`tokenA` | `address` | Address of the payment token used by the Buyer to pay for the Basket token
+`tokenB` | `address` | Address of the Basket contract
+`valueA` | `uint256` | Units of the payment token offered by the Buyer
+`valueB` | `uint256` | Units of the Basket token requested by the Buyer
+`expiration` | `uint256` | Time at which the order expires
+`v` | `uint8' | ECDSA signature of the above arguments (1)
+`r` | `bytes32' | ECDSA signature of the above arguments (2)
+`s` | `bytes32' | ECDSA signature of the above arguments (3)
+
+To incentivize Suppliers to fill the order, the price should reflect a premium to the aggregate market price of the underlying tokens.  This premium compensates Suppliers for the transaction costs and inventory risks they bear to fill the order.
+
+## Minting
+
+Generating a Basket token requires accumulating that required composition of tokens specified in the Basket contract, transferring their ownership to the Basket contract, and in return, receiving a newly created Basket token representing ownership of the constituent tokens. To compensate the Arranger for creating the Basket contract and for facilitating interaction between the Buyer and the Supplier, a percentage of the Basket tokens minted equal to the Basket contract’s arrangerFee parameter are transferred to the Arranger.
+
+#### Figure 4: Supplier mints a Basket token
+
+1. For each constituent token, the Supplier calls the `approve` function on the token smart contract with the Basket contract address as the spender parameter.
+
+2. Supplier calls the `bundle` function on Basket, which transfers the constituent tokens from the Supplier to Basket in the prescribed amounts/proportions required to create the Basket token.
+
+3. The Basket token are minted and recorded in the Supplier’s balance.
+
+4. A percentage of Basket tokens minted equal to `arrangerFee` are recorded in the Arranger’s balance.
+
+## Execution
+
+#### Figure 5: Supplier fills the order*
+
+To complete the purchase transaction, the Supplier submits the newly minted Basket token along with the Buyer’s signed order to the 0x decentralized exchange smart contract. If the terms match, the exchange contract facilitates the swap of ETH for the Basket token.
+
+1. Buyer approves the decentralized exchange contract to access their balance of the token they will use to pay for the Basket token.
+
+2. Supplier submits the Buyer’s signed order and the Basket token to the 0x decentralized exchange contract (DEX).
+
+3. DEX authenticates the Buyer’s signature, verifies that the order has not expired, and verifies that the order has not already been filled. If these checks succeed, the DEX transfers the Basket token to the Buyer and the payment token to the Supplier.
+
+Unpacking
+At any time, a Buyer can call the `debundle` function to exchange a certain amount of Basket tokens for a proportional share of each underlying token in the portfolio.  Since the Basket smart contract is the registered owner of each token, it can transfer ownership to the Buyer.
+
+#### Figure 6: Buyer unpacks Basket into constituent tokens
+
+1. Buyer calls the `debundle` function and specifies a quantity of Basket tokens.
+2. Afterwards, the Basket smart contract automatically calls the transfer function for each constituent token in its portfolio to transfer a proportional ownership to the Buyer.  Afterwards, Buyer is the registered owner of the constituent tokens and can access them via any Ethereum wallet.
+
+### Sale and rebalance
+
+Subject to transfer restrictions imposed by the Basket, a Buyer may sell a Basket to a Supplier (or any other Ethereum address) using the Point-to-point Order specification as described in the [0x protocol whitepaper](https://0xproject.com/pdfs/0x_white_paper.pdf).
+
+Afterwards, the Supplier will be the new Buyer and can call the debundle function to own the underlying tokens directly.  Assuming the underlying tokens are liquid, the market ask prices for Basket tokens should be equivalent to the weighted average mid-market price of the underlying tokens less a discount. The discount reflects factors such as timing risk, slippage, exchange transaction fees, Ethereum transaction fees and the Supplier’s margins.  As more Suppliers enter the market and compete to provide liquidity, this discount should decrease. 
+
+Since the primary counterparty for Buyers in the Basket ecosystem is the Arranger from which they purchased the Basket, the Arranger may broker the transaction.  The Arranger does not earn any fees directly from the sale via the smart contracts, but they may negotiate compensation from the Supplier off-chain.
+
+To support purchasers of older Baskets whose portfolio composition have been subsequently updated, Arrangers may quote a rebalance price, expressed in units of new Basket tokens divided by old Basket tokens.  A rebalance are two back-to-back transactions: 1) the sale of an existing Basket and 2) purchase of a new Basket.  The fee earned by the Arranger is the same as for a purchase, but the Arranger may provide a discount to Buyer for rebalancing transactions.
+
+
 
 
 
