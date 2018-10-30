@@ -173,9 +173,11 @@ Suppliers compete with one another to:
 
 # 4. BasketFactory
 
-The BasketFactory smart contract is an open-source smart contract maintained by CoinAlpha, Inc. (the Sponsor). Its primary functions are to (a) create Basket smart contracts in exchange for the staking of BasketCoins, and (b) log a record of created Baskets to BasketRegister.
+The BasketFactory smart contract is an open-source smart contract maintained by CoinAlpha, Inc. (the Sponsor). Its primary functions are to (a) create Basket smart contracts, and (b) log a record of created Baskets to BasketRegister.
 
 #### Figure 2: Arranger creates a Basket
+
+[[images/2_create_basket.png]]
 
 > In this and all other diagrams in this whitepaper, boxes are Ethereum smart contracts, while rounded boxes are Ethereum accounts. Solid arrows are Ethereum transactions, while dotted arrows are informational linkages. Arrows are directed from the caller to the callee.  White, outlined rectangles in the middle of arrows represent transfers of Ethereum ERC-20 tokens. Diamonds are signed orders that may be submitted to the 0x decentralized exchange smart contract.
 
@@ -194,6 +196,8 @@ Immediately after creation via BasketFactory, a Basket smart contract is an empt
 Using the 0x decentralized exchange protocol, the Buyer creates a signed order for some quantity of Basket tokens, specifying the amount, price in ETH, and order expiration time. No capital changes hands at this juncture, but this allows a Supplier to submit the signed order along with tokens that meet the order terms to the 0x decentralized exchange smart contract to trustlessly execute the trade.
 
 #### Figure 3: Buyer places an order for a Basket token
+
+[[images/3_buy_order.png]]
 
 Using the 0x protocol, Buyers may submit either a point-to-point or a broadcast order for the Basket token. Assuming that the Buyer had identified a Supplier who will fill the order, they will publish a point-to-point order.
 
@@ -215,11 +219,15 @@ Name | Data Type | Description
 
 To incentivize Suppliers to fill the order, the price should reflect a premium to the aggregate market price of the underlying tokens.  This premium compensates Suppliers for the transaction costs and inventory risks they bear to fill the order.
 
+[[images/equation_premium.png]]
+
 ## Minting
 
 Generating a Basket token requires accumulating that required composition of tokens specified in the Basket contract, transferring their ownership to the Basket contract, and in return, receiving a newly created Basket token representing ownership of the constituent tokens. To compensate the Arranger for creating the Basket contract and for facilitating interaction between the Buyer and the Supplier, a percentage of the Basket tokens minted equal to the Basket contract’s arrangerFee parameter are transferred to the Arranger.
 
 #### Figure 4: Supplier mints a Basket token
+
+[[images/4_mint_token.png]]
 
 1. For each constituent token, the Supplier calls the `approve` function on the token smart contract with the Basket contract address as the spender parameter.
 
@@ -231,7 +239,9 @@ Generating a Basket token requires accumulating that required composition of tok
 
 ## Execution
 
-#### Figure 5: Supplier fills the order*
+#### Figure 5: Supplier fills the order
+
+[[images/5_fill_order.png]]
 
 To complete the purchase transaction, the Supplier submits the newly minted Basket token along with the Buyer’s signed order to the 0x decentralized exchange smart contract. If the terms match, the exchange contract facilitates the swap of ETH for the Basket token.
 
@@ -245,6 +255,8 @@ Unpacking
 At any time, a Buyer can call the `debundle` function to exchange a certain amount of Basket tokens for a proportional share of each underlying token in the portfolio.  Since the Basket smart contract is the registered owner of each token, it can transfer ownership to the Buyer.
 
 #### Figure 6: Buyer unpacks Basket into constituent tokens
+
+[[images/6_unpack_basket.png]]
 
 1. Buyer calls the `debundle` function and specifies a quantity of Basket tokens.
 2. Afterwards, the Basket smart contract automatically calls the transfer function for each constituent token in its portfolio to transfer a proportional ownership to the Buyer.  Afterwards, Buyer is the registered owner of the constituent tokens and can access them via any Ethereum wallet.
