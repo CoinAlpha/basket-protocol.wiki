@@ -1,5 +1,5 @@
-# Basket Protocol: An open protocol for decentralized, non-custodial asset management
-`version 1.0`
+# Basket Protocol: Decentralized, non-custodial asset management
+`version 1.0` (March 2018)
 
 # Abstract
 
@@ -82,6 +82,36 @@ Section 5 presents the specification for **Basket**, an Ethereum smart contract 
 Section 6 presents the specification and motivation for **BasketRegister**, an Ethereum smart contract that contains an immutable record of Baskets created using the protocol.
 
 Section 7 discusses the limitations and risks of the Basket protocol, potential mitigants, and future growth areas.
+
+# 2. Related works
+
+## Ethereum and the ERC-20 token standard
+
+The Basket protocol is built on Ethereum, a blockchain that enables the decentralized execution of Turing-complete smart contracts. Ethereum smart contracts that implement standardized functions that govern the ownership and transfer of some fungible contract balance between Ethereum addresses are commonly referred to as **tokens**. Currently, the standard implemented by most Ethereum tokens is [ERC-20](https://theethereum.wiki/w/index.php/ERC20_Token_Standard) standard, which outlines functions such as `transfer`, `transferFrom`, and `approve`.
+
+While other token standards such as ERC-223 and ERC-777 have introduced alterations designed to address certain issues with ERC-20 standard, they have not been adopted by the majority of the market. We may upgrade future versions of the BasketFactory smart contract to maintain consistency with market standards should the market adopt a standard besides ERC-20.
+
+## Decentralized exchange protocols
+
+Decentralized exchange protocols such as the 0x Project (ZRX), Airswap (AST), and Kyber Network (KNC) allow market participants to trustlessly exchange tokens with one another. While these protocols differ in their individual mechanics, they all use smart contracts to swap Ethereum tokens between two counterparties without the custody risk imposed by centralized exchanges.
+
+Like the Basket protocol, decentralized exchange protocols are non-custodial. We design the Basket protocol to be used alongside a decentralized exchange protocol to for purchase and sale of Basket tokens.
+
+In this whitepaper, we describe integration with the 0x Protocol, but other decentralized exchange protocols can also be utilized.
+
+## Tokenized investment funds
+
+Tokenized versions of traditional managed investment funds have been a popular application for Ethereum smart contracts. Currently, the largest tokenized fund platform is ICONOMI (ICN), which offers a range of index and actively-managed tokenized funds. In addition, Melonport (MLN) conducted a token sale in early 2017 to fund the development of a blockchain-based fund management protocol.
+
+Prior to developing the Basket protocol, CoinAlpha, Inc. developed the [Fund Protocol](https://github.com/CoinAlpha/fund-protocol), an open source protocol for tokenized investment funds. The goal of the Fund Protocol is to utilize blockchain technology to reduce the need for middlemen such as administrators, custodians, accountants and auditors. The resulting efficiency gains can then be passed to investors as lower fees and faster processing.
+
+Despite the efficiency savings from not having an administrator, funds that utilized the Fund Protocol nonetheless bore the costs and risks associated with the traditional investment fund model. To govern the use of client funds and protect client interests from those of the investment manager, funds still needed a legal entity structure, such as a Delaware or Cayman Islands limited partnership. In addition, since funds still controlled client funds, secure custody is still required.
+
+We believe that that tokenized investment funds are the precursor to a new, non-custodial model of asset management.
+
+
+
+
 
 
 
