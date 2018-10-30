@@ -247,7 +247,7 @@ At any time, a Buyer can call the `debundle` function to exchange a certain amou
 1. Buyer calls the `debundle` function and specifies a quantity of Basket tokens.
 2. Afterwards, the Basket smart contract automatically calls the transfer function for each constituent token in its portfolio to transfer a proportional ownership to the Buyer.  Afterwards, Buyer is the registered owner of the constituent tokens and can access them via any Ethereum wallet.
 
-### Sale and rebalance
+## Sale and rebalance
 
 Subject to transfer restrictions imposed by the Basket, a Buyer may sell a Basket to a Supplier (or any other Ethereum address) using the Point-to-point Order specification as described in the [0x protocol whitepaper](https://0xproject.com/pdfs/0x_white_paper.pdf).
 
@@ -257,9 +257,44 @@ Since the primary counterparty for Buyers in the Basket ecosystem is the Arrange
 
 To support purchasers of older Baskets whose portfolio composition have been subsequently updated, Arrangers may quote a rebalance price, expressed in units of new Basket tokens divided by old Basket tokens.  A rebalance are two back-to-back transactions: 1) the sale of an existing Basket and 2) purchase of a new Basket.  The fee earned by the Arranger is the same as for a purchase, but the Arranger may provide a discount to Buyer for rebalancing transactions.
 
+# 6. BasketRegister
 
+Whenever a new Basket is created, the BasketFactory contract logs data related to the created Basket in the BasketRegister contract. This builds an immutable log of all Baskets created by a particular Arranger. For each Basket, the register keeps track of the total quantity minted, as well as all the Suppliers who have minted the Basket.
 
+Since the BasketRegister contract is separate from the BasketFactory contract, its data persists even if BasketFactory is updated.
 
+The BasketRegister is intended to mitigate the risk of **survivorship bias**: the tendency for mutual funds with poor performance to be merged into other funds or shut down. Specifically, if we look at the ten-year average returns of funds as of a certain date, we are limited to funds that survived to the end of the period. On average, Morningstar found that the average annual returns for funds in the 20-year period ending on March 31, 2014 dropped from 8.9% to 8.1% when including all funds that started the period ([Morningstar Takes a Closer Look at Survivorship Bias](https://www.ifa.com/articles/morningstar_takes_closer_look_survivorship_bias/)).
 
+Given the importance that investors place on performance, fund managers and index creators also have a incentivize to highlight or disclose only their funds that perform well. By creating a registry of each Arranger and a performance history of their Baskets, the Basket Register makes transparent their full track record.
 
+# 7. Limitations and risks
 
+Below, we discuss potential risks and limitations of the Basket Protocol, along with potential mitigants.
+
+### Limited to Ethereum tokens
+
+Since the Basket Protocol relies on the fact that Ethereum smart contracts can own other Ethereum smart contracts, it is initially limited to Ethereum tokens that implement the ERC-20 standard. Currently there are approximately 200 Ethereum tokens with market capitalizations above $25 million. Of these tokens, approximately 20% have more than $10 million average daily trading volume.
+
+In addition, projects such as Polkadot and Cosmos are building standards for cross-chain atomic swaps, which would allow Ethereum tokens to represent value on other blockchains. In the future, relayers using the 0x protocol may also be able to effect cross-chain tokens, by hosting order books for price discovery and relaying messages between chains to trigger the release of funds from the escrow on each chain.
+
+### Repackaging exploits
+
+Pump-and-dump schemes are already rife in the current token markets.  Similar to how worthless subprime mortgages were repackaged and sold at inflated costs to unsuspecting buyers during the 2008 financial crisis, there is a substantial risk that Baskets may make pump-and-dump schemes even more lucrative through a repackaging exploit.
+
+To execute a repackaging exploit, a malicious Arranger acquires a portfolio of thinly traded tokens and creates a Basket out of them to add a veneer of respectability.  Afterwards, the Arranger drives up the price on the exchanges where the tokens trade and markets the Basket at an inflated overall price.  Since they already hold the tokens, the Arranger can also act as the Supplier and liquidate their token holdings to unsuspecting Basket Buyers at prices higher than where they acquired them.
+
+To mitigate this risk, we instituted the BasketRegister smart contract, an open and immutable track record of Baskets created by each Arranger using the Basket Protocol. In addition, we believe that the creation of token-curated registries of Arrangers and Baskets via projects such as [DIRT Protocol](https://dirtprotocol.com/) will allow stakeholders to determine quality via voting.
+
+### Basket contract security
+
+Until investors call the debundle or extract functions, the address of the Basket smart contract is the owner of the underlying tokens. As a certain Basket becomes more popular and attracts Buyers, it holds more tokens and may become a more lucrative target for hackers.
+
+To mitigate this risk, we will conduct extensive security audits of the contracts in the Basket ecosystem before publication. If a vulnerability is discovered afterwards, we will publish a new version of the BasketFactory contract and work to provide an upgrade path for existing Basket token holders.
+
+In addition, the debundle and extract functions allow a Basket token holder to take ownership of the constituent tokens and to move them to a segregated token wallet (See Section 5: Basket).
+
+### False orders / pump-and-dump
+
+Since Basket purchases are only executed when the Supplier delivers the Buyer’s signed order and the Basket token to the 0x exchange contract, the exchange may fail if the Buyer has transferred their payment token out of the wallet after creating the signed order.
+
+A malicious Buyer may submit a large order on a Basket of tokens with low liquidity, and then transfer their payment tokens to any address afterwards. When a Supplier tries to fill this order, the order will fail due to insufficient funds. If the Supplier has hedged their exposure by purchasing the underlying tokens in the open market before filling this order, there may be upward price pressure. A Buyer with an existing exposure to these tokens may attempt this tactic in order to drive up prices and sell their inventory afterwards.
