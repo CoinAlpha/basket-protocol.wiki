@@ -9,6 +9,43 @@ The Basket Protocol establishes a decentralized ecosystem that trustlessly fulfi
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
+- [1. Background](#1-background)
+  - [History of asset management](#history-of-asset-management)
+  - [Asset management and custody](#asset-management-and-custody)
+  - [Problems with custodial asset management](#problems-with-custodial-asset-management)
+    - [Custodianship adds cost and risk](#custodianship-adds-cost-and-risk)
+    - [Custody requirements stunt growth in crypto asset management](#custody-requirements-stunt-growth-in-crypto-asset-management)
+  - [A new paradigm for asset management](#a-new-paradigm-for-asset-management)
+  - [Layout](#layout)
+- [2. Related works](#2-related-works)
+  - [Ethereum and the ERC-20 token standard](#ethereum-and-the-erc-20-token-standard)
+  - [Decentralized exchange protocols](#decentralized-exchange-protocols)
+  - [Tokenized investment funds](#tokenized-investment-funds)
+- [3. Ecosystem](#3-ecosystem)
+      - [Figure 1: Participants in the Basket Protocol ecosystem](#figure-1-participants-in-the-basket-protocol-ecosystem)
+  - [Arranger](#arranger)
+  - [Supplier](#supplier)
+  - [Buyer](#buyer)
+  - [Design rationale](#design-rationale)
+- [4. BasketFactory](#4-basketfactory)
+      - [Figure 2: Arranger creates a Basket](#figure-2-arranger-creates-a-basket)
+- [5. Basket](#5-basket)
+  - [Order](#order)
+      - [Figure 3: Buyer places an order for a Basket token](#figure-3-buyer-places-an-order-for-a-basket-token)
+      - [Table 1: Message format for a point-to-point Basket token order](#table-1-message-format-for-a-point-to-point-basket-token-order)
+  - [Minting](#minting)
+      - [Figure 4: Supplier mints a Basket token](#figure-4-supplier-mints-a-basket-token)
+  - [Execution](#execution)
+      - [Figure 5: Supplier fills the order](#figure-5-supplier-fills-the-order)
+      - [Figure 6: Buyer unpacks Basket into constituent tokens](#figure-6-buyer-unpacks-basket-into-constituent-tokens)
+  - [Sale and rebalance](#sale-and-rebalance)
+- [6. BasketRegister](#6-basketregister)
+- [7. Limitations and risks](#7-limitations-and-risks)
+    - [Limited to Ethereum tokens](#limited-to-ethereum-tokens)
+    - [Repackaging exploits](#repackaging-exploits)
+    - [Basket contract security](#basket-contract-security)
+    - [False orders / pump-and-dump](#false-orders--pump-and-dump)
+
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # 1. Background
@@ -183,11 +220,11 @@ The BasketFactory smart contract is an open-source smart contract maintained by 
 
 [[images/2_create_basket.png]]
 
-> In this and all other diagrams in this whitepaper, boxes are Ethereum smart contracts, while rounded boxes are Ethereum accounts. Solid arrows are Ethereum transactions, while dotted arrows are informational linkages. Arrows are directed from the caller to the callee.  White, outlined rectangles in the middle of arrows represent transfers of Ethereum ERC-20 tokens. Diamonds are signed orders that may be submitted to the 0x decentralized exchange smart contract.
+*In this and all other diagrams in this whitepaper, boxes are Ethereum smart contracts, while rounded boxes are Ethereum accounts. Solid arrows are Ethereum transactions, while dotted arrows are informational linkages. Arrows are directed from the caller to the callee.  White, outlined rectangles in the middle of arrows represent transfers of Ethereum ERC-20 tokens. Diamonds are signed orders that may be submitted to the 0x decentralized exchange smart contract.*
 
 1. Arranger calls the `createBasket` function on the BasketFactory smart contract. Function parameters includes the token compositions, token weights, and the Arranger fee.
 
-2. The `createBasket` function automatically creates a new smart contract called a Basket with the parameters specified in the contract call. The Basket is an Ethereum smart contract that complies with the ERC-20 token standard. 
+2. The `createBasket` function automatically creates a new smart contract called a Basket with the parameters specified in the contract call. The Basket is an Ethereum smart contract that complies with the ERC-20 token standard.
 
 3. The BasketFactory contract logs the created Basket under the Arranger’s address in the BasketRegister contract.
 
@@ -269,7 +306,7 @@ At any time, a Buyer can call the `debundle` function to exchange a certain amou
 
 Subject to transfer restrictions imposed by the Basket, a Buyer may sell a Basket to a Supplier (or any other Ethereum address) using the Point-to-point Order specification as described in the [0x protocol whitepaper](https://0xproject.com/pdfs/0x_white_paper.pdf).
 
-Afterwards, the Supplier will be the new Buyer and can call the debundle function to own the underlying tokens directly.  Assuming the underlying tokens are liquid, the market ask prices for Basket tokens should be equivalent to the weighted average mid-market price of the underlying tokens less a discount. The discount reflects factors such as timing risk, slippage, exchange transaction fees, Ethereum transaction fees and the Supplier’s margins.  As more Suppliers enter the market and compete to provide liquidity, this discount should decrease. 
+Afterwards, the Supplier will be the new Buyer and can call the debundle function to own the underlying tokens directly.  Assuming the underlying tokens are liquid, the market ask prices for Basket tokens should be equivalent to the weighted average mid-market price of the underlying tokens less a discount. The discount reflects factors such as timing risk, slippage, exchange transaction fees, Ethereum transaction fees and the Supplier’s margins.  As more Suppliers enter the market and compete to provide liquidity, this discount should decrease.
 
 Since the primary counterparty for Buyers in the Basket ecosystem is the Arranger from which they purchased the Basket, the Arranger may broker the transaction.  The Arranger does not earn any fees directly from the sale via the smart contracts, but they may negotiate compensation from the Supplier off-chain.
 
