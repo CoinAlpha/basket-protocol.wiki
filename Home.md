@@ -5,6 +5,9 @@
 
 The Basket Protocol establishes a decentralized ecosystem that trustlessly fulfills the primary functions of asset management: selection, execution, and custody. Unlike a traditional investment fund, a Basket token is a non-custodial financial instrument collateralized by a portfolio of assets over which the investor has full control and agency.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
 # 1. Background
 
 ## History of asset management
