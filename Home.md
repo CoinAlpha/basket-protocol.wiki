@@ -247,9 +247,9 @@ Name | Data Type | Description
 `valueA` | `uint256` | Units of the payment token offered by the Buyer
 `valueB` | `uint256` | Units of the Basket token requested by the Buyer
 `expiration` | `uint256` | Time at which the order expires
-`v` | `uint8' | ECDSA signature of the above arguments (1)
-`r` | `bytes32' | ECDSA signature of the above arguments (2)
-`s` | `bytes32' | ECDSA signature of the above arguments (3)
+`v` | `uint8` | ECDSA signature of the above arguments (1)
+`r` | `bytes32` | ECDSA signature of the above arguments (2)
+`s` | `bytes32` | ECDSA signature of the above arguments (3)
 
 To incentivize Suppliers to fill the order, the price should reflect a premium to the aggregate market price of the underlying tokens.  This premium compensates Suppliers for the transaction costs and inventory risks they bear to fill the order.
 
